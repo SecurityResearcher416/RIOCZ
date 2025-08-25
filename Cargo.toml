@@ -1,0 +1,19 @@
+[package]
+name = "rio-cz"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "classifier"
+crate-type = ["staticlib"]
+
+[profile.release]
+panic = "abort"
+strip = "debuginfo"
+
+[profile.dev]
+panic = "abort"
+strip = "debuginfo"
+
+[dependencies]
+heapless = "0.8.0"

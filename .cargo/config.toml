@@ -1,0 +1,22 @@
+[build]
+rustflags = [
+    "-C", "embed-bitcode=no",
+    "-C", "relocation-model=static",
+    "-C", "code-model=kernel",
+    #"-C", "link-args=--no-relax",
+    "-Z", "plt=y"
+]
+
+# [target.x86_64-unknown-linux-gnu]
+# rustflags = [
+#     "-C", "embed-bitcode=no",
+#     "-C", "relocation-model=static",
+#     "-C", "code-model=kernel",
+#     #"-C", "link-args=--no-relax",
+#     "-Z", "plt=y"
+# ]
+
+[unstable]
+unstable-options = true
+build-std = ["core", "compiler_builtins", "alloc"]
+build-std-features = ["compiler-builtins-mem"]
